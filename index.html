@@ -284,7 +284,8 @@ footer{background:var(--deep);color:#a9bbb9;font-size:14px;padding:18px max(5vw,
       </ul>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:12px">
-      <a class="btn" href="mailto:raissouli.h@gmail.com">Email me</a>
+      <a class="btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=raissouli.h@gmail.com" target="_blank" rel="noopener">Email me</a>
+      <button type="button" class="btn" id="copymail" style="background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer">Copy email</button>
       <a class="btn" href="https://www.linkedin.com/in/hind-raissouli" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn" href="https://drive.google.com/uc?export=download&amp;id=1O32XhAZniHKjuWpEh1-P5KI9zA4DCvx3" target="_blank" rel="noopener">Download CV ↓</a>
     </div>
@@ -306,6 +307,12 @@ footer{background:var(--deep);color:#a9bbb9;font-size:14px;padding:18px max(5vw,
       }
     } catch (e) {}
   }
+  const mb = document.getElementById("copymail");
+  mb.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText("raissouli.h@gmail.com"); mb.textContent = "Copied!"; }
+    catch (e) { mb.textContent = "raissouli.h@gmail.com"; }
+    setTimeout(() => mb.textContent = "Copy email", 2500);
+  });
   const btn = document.getElementById("copy");
   btn.addEventListener("click", async () => {
     try {
